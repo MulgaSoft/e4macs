@@ -102,7 +102,8 @@
 	      
   <!-- java defs -->
      
-	<!-- key
+<!--
+	<key
 		commandId="org.eclipse.jdt.ui.edit.text.java.show.outline" 
 		contextId="org.eclipse.jdt.ui.javaEditorScope" 
 		schemeId="com.mulgasoft.emacsplusConfiguration" 
@@ -151,11 +152,13 @@
 		commandId="org.eclipse.jdt.ui.edit.text.java.open.editor"
 		contextId="org.eclipse.jdt.ui.javaEditorScope"
 		schemeId="com.mulgasoft.emacsplusConfiguration"
-		sequence="ESC ."/ -->
+		sequence="ESC ."/>
+-->
 
   <!-- javascript defs -->
      
-	<!-- key
+<!--
+	<key
 		commandId="org.eclipse.wst.jsdt.ui.edit.text.java.show.outline"
 		contextId="org.eclipse.wst.jsdt.ui.javaEditorScope"
 		schemeId="com.mulgasoft.emacsplusConfiguration" 
@@ -194,11 +197,11 @@
 		commandId="org.eclipse.wst.jsdt.ui.edit.text.java.open.editor"
 		contextId="org.eclipse.wst.jsdt.ui.javascriptViewScope"          
 		schemeId="com.mulgasoft.emacsplusConfiguration"
-		sequence="ESC ."/ -->
-     
+		sequence="ESC ."/>
+-->     
+
    <!-- c-editor-defs -->
-   
-     <!--
+<!--
 	<key
 		commandId="org.eclipse.cdt.ui.edit.open.outline"
 		contextId="org.eclipse.cdt.ui.cEditorScope"
@@ -229,7 +232,7 @@
 		contextId="org.eclipse.cdt.ui.cEditorScope"
 		schemeId="com.mulgasoft.emacsplusConfiguration" 
 		sequence="ESC ."/>
--->
+-->     
           
   </extension>
   

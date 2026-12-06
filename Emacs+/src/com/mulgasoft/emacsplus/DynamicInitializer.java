@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2009, 2010 Mark Feber, MulgaSoft
+ * Copyright (c) 2009, 2026 Mark Feber, MulgaSoft
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -28,6 +28,8 @@ import org.eclipse.ui.keys.IBindingService;
 
 /**
  * Determine which plugin specific bindings should be added once Emacs+ has started.
+ * Bindings for unloaded commands will be ignored.
+ * 
  * Currently: java, javascript, pde, c++
  * 
  * @author Mark Feber - initial API and implementation
@@ -149,6 +151,7 @@ public class DynamicInitializer {
 	}
 
 	private static final String WINDOW = "org.eclipse.ui.contexts.window";					  //$NON-NLS-1$
+	private static final String TXTEDITOR = "org.eclipse.ui.textEditorScope";				  //$NON-NLS-1$
 	private static final String JEDITOR = "org.eclipse.jdt.ui.javaEditorScope"; 			  //$NON-NLS-1$
 	private static final String JSEDITOR = "org.eclipse.wst.jsdt.ui.javaEditorScope";   	  //$NON-NLS-1$
 	private static final String JSVEDITOR = "org.eclipse.wst.jsdt.ui.javascriptViewScope";    //$NON-NLS-1$
@@ -160,113 +163,104 @@ public class DynamicInitializer {
 	private static final Set<MinderBinder> restBindings = new HashSet<MinderBinder>() {{
 
 		// java bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.show.outline",JEDITOR,"CTRL+]"));   											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.hierarchy",JEDITOR,"CTRL+[")); 											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",JEDITOR,"ESC ;")); 											     //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JEDITOR,"CTRL+;"));														 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"ESC P"));  													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"M3+P"));   													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"ESC N")); 													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"ESC .",MarkUtils.getTagListener()));  					 //$NON-NLS-1$ //$NON-NLS-2$
-
-																																				 // javascript bindings
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.show.outline", JSEDITOR,"CTRL+]"));										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.hierarchy",JSEDITOR,"CTRL+["));   									 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.toggle.comment",JSEDITOR,"ESC ;"));										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JSEDITOR,"CTRL+;"));   													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"ESC P")); 													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"M3+P"));  													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"ESC N"));													 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"ESC .",MarkUtils.getTagListener()));   			 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.show.outline",JEDITOR,"CTRL+]"));   									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.hierarchy",JEDITOR,"CTRL+[")); 									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",JEDITOR,"CTRL+;")); 									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JEDITOR,"ESC ;")); 												  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"ESC P"));  											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"M3+P"));   											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"ESC N")); 											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"ESC .",MarkUtils.getTagListener()));  			  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"CTRL+C CTRL+V CTRL+Y",MarkUtils.getTagListener())); //$NON-NLS-1$ //$NON-NLS-2$
+		// javascript bindings
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.show.outline", JSEDITOR,"CTRL+]"));								  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.hierarchy",JSEDITOR,"CTRL+["));   							  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.toggle.comment",JSEDITOR,"CTRL+;"));   							  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JSEDITOR,"ESC ;"));												  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"ESC P")); 											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"M3+P"));  											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"ESC N"));											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"ESC .",MarkUtils.getTagListener()));   	  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// pde bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",PEDITOR,"ESC ;"));  											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.pde.ui.quickOutline",PEDITOR,"CTRL+]"));  															 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.pde.ui.quickOutline",PEDITOR,"CTRL+]"));  													  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// web tools xml bindings
-		add(new MinderBinder("org.eclipse.wst.sse.ui.toggle.comment",XEDITOR,"ESC ;")); 														 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.sse.ui.toggle.comment",XEDITOR,"CTRL+;"));												  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// c++ bindings
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.open.outline",CEDITOR,"CTRL+]")); 														 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.text.c.toggle.comment",CEDITOR,"ESC ;")); 												 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.open.quick.type.hierarchy",CEDITOR,"CTRL+["));											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"ESC .",MarkUtils.getTagListener()));   								 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.open.outline",CEDITOR,"CTRL+]")); 												  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.text.c.toggle.comment",CEDITOR,"CTRL+;"));										  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.open.quick.type.hierarchy",CEDITOR,"CTRL+["));									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"ESC .",MarkUtils.getTagListener()));   						  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// ruby bindings (aptana)
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"ESC ;")); 										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"ESC .",MarkUtils.getTagListener())); 				 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"CTRL+;"));								  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"ESC .",MarkUtils.getTagListener())); 		  //$NON-NLS-1$ //$NON-NLS-2$
+		
+		// ignored if Tm4e has not been loaded
+		// generic TextMate support for all other editors
+		add(new MinderBinder("org.eclipse.tm4e.languageconfiguration.toggleLineCommentCommand",TXTEDITOR,"CTRL+;"));					  //$NON-NLS-1$ //$NON-NLS-2$
 	}};
 	
 	private static final Set<MinderBinder> altBindings = new HashSet<MinderBinder>() {{
 
 		// java bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.select.enclosing",JEDITOR,"CTRL+M3+U"));										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",JEDITOR,"M3+;"));   											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"M3+.",MarkUtils.getTagListener()));   					 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.select.enclosing",JEDITOR,"CTRL+M3+U"));						 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JEDITOR,"M3+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"M3+.",MarkUtils.getTagListener()));   	 //$NON-NLS-1$ //$NON-NLS-2$
 
 		// javascript bindings
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.select.enclosing",JSEDITOR,"CTRL+M3+U"));  								 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.toggle.comment",JSEDITOR,"M3+;")); 										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"M3+.",MarkUtils.getTagListener()));				 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.select.enclosing",JSEDITOR,"CTRL+M3+U"));  				 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JSEDITOR,"M3+;")); 										 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"M3+.",MarkUtils.getTagListener())); //$NON-NLS-1$ //$NON-NLS-2$
 
-		// pde bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",PEDITOR,"M3+;"));   											 //$NON-NLS-1$ //$NON-NLS-2$
-		
 		// web tools xml bindings
-		add(new MinderBinder("org.eclipse.wst.sse.ui.toggle.comment",XEDITOR,"M3+;"));  														 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.sse.ui.toggle.comment",XEDITOR,"M3+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
 
 		// c++ bindings
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.text.c.toggle.comment",CEDITOR,"M3+;"));  												 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"M3+.",MarkUtils.getTagListener()));									 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",CEDITOR,"M3+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"M3+.",MarkUtils.getTagListener()));					 //$NON-NLS-1$ //$NON-NLS-2$
 
 		// ruby bindings (aptana)
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"M3+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"M3+.",MarkUtils.getTagListener()));  				 //$NON-NLS-1$ //$NON-NLS-2$
-		
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"M3+;"));  						 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"M3+.",MarkUtils.getTagListener()));   //$NON-NLS-1$ //$NON-NLS-2$
 	}};
 
 	private static final Set<MinderBinder> nomacBindings = new HashSet<MinderBinder>() {{
 		// don't add on Mac OS X as it conflicts with <Option>+n non-spacing-mark ñ
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"M3+N")); //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"M3+N")); //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"M3+N")); 											  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"M3+N"));  											  //$NON-NLS-1$ //$NON-NLS-2$
 	}};
 	
 	private static final Set<MinderBinder> macBindings = new HashSet<MinderBinder>() {{
 		// NB: adding this to a plugin.xml doesn't work, so add it here
 		// TODO does a similar command exist on other platforms?
-		add(new MinderBinder("org.eclipse.ui.cocoa.fullscreenWindow",WINDOW,"CTRL+X CTRL+M")); //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.ui.cocoa.fullscreenWindow",WINDOW,"CTRL+X CTRL+M"));  										  //$NON-NLS-1$ //$NON-NLS-2$
 	}};
 	
 	private static final Set<MinderBinder> cmdBindings = new HashSet<MinderBinder>() {{
 
 		// java bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.select.enclosing",JEDITOR,"CTRL+COMMAND+U"));   								 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",JEDITOR,"COMMAND+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"COMMAND+.",MarkUtils.getTagListener()));  				 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"COMMAND+P")); 											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"COMMAND+N")); //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.select.enclosing",JEDITOR,"CTRL+COMMAND+U"));   					  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JEDITOR,"COMMAND+;")); 										  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.open.editor",JEDITOR,"COMMAND+.",MarkUtils.getTagListener()));  	  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JEDITOR,"COMMAND+P"));  									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JEDITOR,"COMMAND+N")); 									  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// javascript bindings
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.select.enclosing",JSEDITOR,"CTRL+COMMAND+U")); 							 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.toggle.comment",JSEDITOR,"COMMAND+;"));									 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"COMMAND+P")); 											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"COMMAND+N")); //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"COMMAND+.",MarkUtils.getTagListener()));   		 //$NON-NLS-1$ //$NON-NLS-2$
-
-		// pde bindings
-		add(new MinderBinder("org.eclipse.jdt.ui.edit.text.java.toggle.comment",PEDITOR,"COMMAND+;"));  										 //$NON-NLS-1$ //$NON-NLS-2$
-		
-		// web tools xml bindings
-		add(new MinderBinder("org.eclipse.wst.sse.ui.toggle.comment",XEDITOR,"COMMAND+;")); 													 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.select.enclosing",JSEDITOR,"CTRL+COMMAND+U")); 				  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",JSEDITOR,"COMMAND+;"));										  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.preappendcomment",JSEDITOR,"COMMAND+P")); 									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.postappendcomment",JSEDITOR,"COMMAND+N"));									  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.wst.jsdt.ui.edit.text.java.open.editor",JSVEDITOR,"COMMAND+.",MarkUtils.getTagListener())); //$NON-NLS-1$ //$NON-NLS-2$
 
 		// c++ bindings
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.text.c.toggle.comment",CEDITOR,"COMMAND+;")); 											 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"COMMAND+.",MarkUtils.getTagListener()));   							 //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("com.mulgasoft.emacsplus.appendcomment",CEDITOR,"COMMAND+;")); 										  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.eclipse.cdt.ui.edit.opendecl",CEDITOR,"COMMAND+.",MarkUtils.getTagListener()));   				  //$NON-NLS-1$ //$NON-NLS-2$
 
 		// ruby bindings (aptana)
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"COMMAND+;")); 									 //$NON-NLS-1$ //$NON-NLS-2$
-		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"COMMAND+.",MarkUtils.getTagListener())); 			 //$NON-NLS-1$ //$NON-NLS-2$
-		
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.toggle.comment",RBYEDITOR,"COMMAND+;")); 						  //$NON-NLS-1$ //$NON-NLS-2$
+		add(new MinderBinder("org.rubypeople.rdt.ui.edit.text.ruby.open.editor",RBYEDITOR,"COMMAND+.",MarkUtils.getTagListener()));   //$NON-NLS-1$ //$NON-NLS-2$
 	}};
-
 }

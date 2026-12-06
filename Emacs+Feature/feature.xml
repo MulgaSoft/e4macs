@@ -11,6 +11,12 @@
 provides an enhanced Emacs-like experience in the eclipse text
 editors.  
 See emacs+news (C-h n) for complete history.  Recent changes include:
+4.4.0
+- Change string-rectangle to string-insert-rectangle to match GNU-Emacs 
+-- Add alias string-rectangle for replace-rectangle
+- Normalize assorted comment commands to more closely match GNU-Emacs
+-- Add line-comment using tm4e
+-- Swap C-; with M-;
 4.3.7
 - Support simple editing commands in minibuffers (i.e. C-a, C-b, C-d, C-e, C-f, C-k)
 - Revive support for M-n/p in History minibuffers

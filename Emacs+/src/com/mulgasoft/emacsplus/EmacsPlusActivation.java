@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2009, 2010 Mark Feber, MulgaSoft
+ * Copyright (c) 2009, 2026 Mark Feber, MulgaSoft
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -19,6 +19,7 @@ import java.util.Map;
 
 import org.eclipse.core.commands.Command;
 import org.eclipse.core.commands.ParameterizedCommand;
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.action.IAction;
 import org.eclipse.jface.bindings.Binding;
 import org.eclipse.jface.bindings.BindingManagerEvent;
@@ -54,6 +55,7 @@ import org.eclipse.ui.part.MultiPageEditorPart;
 import org.eclipse.ui.texteditor.IDocumentProvider;
 import org.eclipse.ui.texteditor.ITextEditor;
 import org.eclipse.ui.texteditor.TextEditorAction;
+import org.osgi.framework.Bundle;
 
 import com.mulgasoft.emacsplus.KillRingListeners.EmacsActionDelegate;
 import com.mulgasoft.emacsplus.execute.KbdMacroSupport;
@@ -72,6 +74,7 @@ public enum EmacsPlusActivation implements IPartListener2 {
 	
 	private static Map<String,InstallState> editors;
 	private static Map<String,String> actors;
+	private static boolean hasTm4e = false;
 	
 	static {
 		editors = new Hashtable<String,InstallState>();		
@@ -81,6 +84,11 @@ public enum EmacsPlusActivation implements IPartListener2 {
 			// Just set the value, it will be interpreted in activateEditor 
 			ACTIVATION_INSTANCE.digitArgument = (store.getBoolean(EmacsPlusPreferenceConstants.P_CTRL_DIGIT_ARGUMENT));
 		}
+		// This may not be present on older Eclipses, but is standard on recent ones 
+		Bundle bundle = Platform.getBundle("org.eclipse.tm4e.languageconfiguration");	//$NON-NLS-1$
+		if (bundle != null && bundle.getState() != Bundle.UNINSTALLED) {
+			hasTm4e = true;
+		}		
 	}
 
 	// Has the kill ring been activated?
@@ -100,6 +108,10 @@ public enum EmacsPlusActivation implements IPartListener2 {
 
 	public static EmacsPlusActivation getInstance(){
 		return ACTIVATION_INSTANCE;
+	}
+	
+	public boolean hasTm4e() {
+		return hasTm4e;
 	}
 	
 	private boolean isActivated() {
@@ -483,7 +495,7 @@ public enum EmacsPlusActivation implements IPartListener2 {
 			checkDigitArgument(active, editors.get(active.getClass().getName()));
 		}
 	}
-	
+
 	/**
 	 * Check if we should disable/enable bindings that interfere with digit-argument interpretation
 	 *  

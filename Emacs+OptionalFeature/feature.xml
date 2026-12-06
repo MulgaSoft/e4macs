@@ -2,7 +2,7 @@
 <feature
       id="com.mulgasoft.emacsplus.optional.features"
       label="Emacs+ Options"
-      version="4.3.2"
+      version="4.3.7"
       provider-name="MulgaSoft"
       plugin="com.mulgasoft.emacsplus">
 
@@ -96,9 +96,6 @@ This Agreement is governed by the laws of the State of New York and the intellec
 
    <plugin
          id="com.mulgasoft.emacsplus.optional"
-         download-size="0"
-         install-size="0"
-         version="0.0.0"
-         unpack="false"/>
+         version="0.0.0"/>
 
 </feature>

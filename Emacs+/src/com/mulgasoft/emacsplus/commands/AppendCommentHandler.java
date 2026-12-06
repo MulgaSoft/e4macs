@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2009, 2010 Mark Feber, MulgaSoft
+ * Copyright (c) 2009, 2026 Mark Feber, MulgaSoft
  *
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
@@ -19,13 +19,13 @@ import org.eclipse.ui.texteditor.ITextEditor;
 /**
  * @author Mark Feber - initial API and implementation
  */
-public class AppendCommentHandler extends EmacsPlusCmdHandler {
+public class AppendCommentHandler extends CommentHandler {
 
 	// hack this until we uncover the generic way of determining comment char for editor type
 	private final static String COMMENT_MARKER = "//";  					//$NON-NLS-1$
 	private final static String LINE_COMMENT = "\t" + COMMENT_MARKER + " "; //$NON-NLS-1$ //$NON-NLS-2$
 	private final static String COMMENT_REGEX = COMMENT_MARKER+"\\W+.*";	//$NON-NLS-1$ 
-	
+
 	/**
 	 * @see com.mulgasoft.emacsplus.commands.EmacsPlusCmdHandler#transform(ITextEditor, IDocument, ITextSelection, ExecutionEvent)
 	 */
@@ -34,7 +34,7 @@ public class AppendCommentHandler extends EmacsPlusCmdHandler {
 			throws BadLocationException {
 		IRegion reg = document.getLineInformationOfOffset(currentSelection.getOffset());
 		String lineTxt = document.get(reg.getOffset(),reg.getLength());
-		// Check if the line already contains a eol comment
+		// Check if the line already contains a comment
 		int pos = lineTxt.lastIndexOf(COMMENT_MARKER);
 		if (pos < 0) {
 			pos = reg.getOffset() + reg.getLength();
@@ -48,5 +48,4 @@ public class AppendCommentHandler extends EmacsPlusCmdHandler {
 					+ (lineTxt.substring(pos).matches(COMMENT_REGEX) ? 1 : 0);
 		}
 	}
-
 }

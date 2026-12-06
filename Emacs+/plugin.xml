@@ -637,6 +637,18 @@
 		name="%postappendcomment.command.name"/>
 	<command
 		categoryId="org.eclipse.ui.category.textEditor"
+		description="%linecomment.command.description"
+		id="com.mulgasoft.emacsplus.linecomment"
+		name="%linecomment.command.name">
+	  <commandParameter
+		id="universalArg"
+		name="Arg"
+		optional="true"
+		typeId="com.mulgasoft.emacsplus.Integer">
+	  </commandParameter>
+	</command>
+	<command
+		categoryId="org.eclipse.ui.category.textEditor"
 		description="%backwardblockoflines.command.description"
 		id="com.mulgasoft.emacsplus.backwardBlockOfLines"
 		name="%backwardblockoflines.command.name">
@@ -673,13 +685,34 @@
 		class="com.mulgasoft.emacsplus.commands.NAppendCommentHandler"
 		commandId="com.mulgasoft.emacsplus.postappendcomment"/>
 	<handler
+		class="com.mulgasoft.emacsplus.commands.LineCommentHandler"
+		commandId="com.mulgasoft.emacsplus.linecomment">
+		<enabledWhen>
+           <with variable="activeEditor">
+              <test
+                    property="org.eclipse.tm4e.languageconfiguration.hasLanguageConfiguration"
+                    forcePluginActivation="true">
+              </test>
+           </with>
+        </enabledWhen>
+    </handler>		
+	<handler
 		class="com.mulgasoft.emacsplus.commands.BlockForwardHandler"
 		commandId="com.mulgasoft.emacsplus.forwardBlockOfLines"/>
 	<handler
 		class="com.mulgasoft.emacsplus.commands.BlockBackwardHandler"
 		commandId="com.mulgasoft.emacsplus.backwardBlockOfLines"/>
   </extension>
-
+        
+  <extension
+		point="org.eclipse.ui.bindings">
+	<key
+		commandId="com.mulgasoft.emacsplus.linecomment"
+		contextId="org.eclipse.ui.textEditorScope"
+		schemeId="com.mulgasoft.emacsplusConfiguration"
+		sequence="CTRL+X CTRL+;"/>            
+  </extension>	
+	
 <!-- *************** Paragraph Commands *************** -->
  <extension
          point="org.eclipse.ui.commands">
