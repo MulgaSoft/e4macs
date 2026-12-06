@@ -8,6 +8,9 @@
  */
 package com.mulgasoft.emacsplus;
 
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
+
 import org.eclipse.swt.custom.StyledText;
 import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.widgets.Display;
@@ -25,6 +28,8 @@ public class ScreenFlasher implements Flasher {
 	private Color flash = null;
 	private Color background = null;
 	
+	private final Lock lock = new ReentrantLock();
+
 	private static ScreenFlasher instance;
 	private ScreenFlasher() {}
 	
@@ -61,23 +66,26 @@ public class ScreenFlasher implements Flasher {
 			});
 		}
 	}
-	
+
 	private void runFlasher(final int count, final StyledText item) {
 		if (count > 0) {
 			Display.getDefault().asyncExec(() -> {
-				item.setBackground(flash);					
-				item.setVisible(true);
-				item.redraw();
-				item.update();
-				Display.getDefault().asyncExec(() -> {
+				lock.lock();
+				try {
+					item.setBackground(flash);					
+					item.setVisible(true);
+					item.redraw();
+					item.update();
 					try {
 						Thread.sleep(waitTime);
 					} catch (InterruptedException e) {}
 					item.setBackground(background);					
 					item.redraw();
 					item.update();
-					runFlasher(count -1, item);
-				});
+				} finally {
+					lock.unlock();
+				}
+				runFlasher(count -1, item);
 			});
 		} 
 	}
