@@ -679,7 +679,7 @@
 		class="com.mulgasoft.emacsplus.commands.BlockBackwardHandler"
 		commandId="com.mulgasoft.emacsplus.backwardBlockOfLines"/>
   </extension>
-        
+
 <!-- *************** Paragraph Commands *************** -->
  <extension
          point="org.eclipse.ui.commands">
@@ -3015,6 +3015,11 @@
 		name="%rectangle.replace.name"/>
 	<command
 		categoryId="org.eclipse.ui.category.textEditor"
+		description="%rectangle.replace.description"
+		id="com.mulgasoft.emacsplus.stringRectangle"
+		name="%rectangle.string.name"/>
+	<command
+		categoryId="org.eclipse.ui.category.textEditor"
 		description="%rectangle.insert.description"
 		id="com.mulgasoft.emacsplus.insertRectangle"
 		name="%rectangle.insert.name"/>
@@ -3058,6 +3063,9 @@
 	<handler
 		class="com.mulgasoft.emacsplus.commands.RectangleReplaceHandler"
 		commandId="com.mulgasoft.emacsplus.replaceRectangle"/> 
+	<handler
+		class="com.mulgasoft.emacsplus.commands.RectangleReplaceHandler"
+		commandId="com.mulgasoft.emacsplus.stringRectangle"/> 
 	<handler
 		class="com.mulgasoft.emacsplus.commands.RectangleInsertHandler"
 		commandId="com.mulgasoft.emacsplus.insertRectangle"/> 
